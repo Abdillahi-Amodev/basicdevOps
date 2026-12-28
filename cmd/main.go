@@ -40,6 +40,6 @@ func main() {
 		})
 	})
 
-	router.Run(port)
+	router.Run(":" + port)
 
 }
