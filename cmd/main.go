@@ -2,8 +2,10 @@ package main
 
 import (
 	"fmt"
+	"os"
 
 	"github.com/gin-gonic/gin"
+	"github.com/joho/godotenv"
 )
 
 type User struct {
@@ -19,10 +21,11 @@ func main() {
 		{Id: 3, Name: "hawa"},
 	}
 
-	err := godotenv.load()
+	err := godotenv.Load()
 	if err != nil {
 		fmt.Println("error during loading .env")
 	}
+	port := os.Getenv("PORT")
 
 	router := gin.Default()
 
@@ -37,6 +40,6 @@ func main() {
 		})
 	})
 
-	router.Run(":4004")
+	router.Run(port)
 
 }
