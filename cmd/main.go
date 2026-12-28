@@ -27,7 +27,13 @@ func main() {
 	}
 	port := os.Getenv("PORT")
 
+	gin.SetMode(gin.ReleaseMode)
+
 	router := gin.Default()
+
+	if err := router.SetTrustedProxies(nil); err != nil {
+		fmt.Println("for don't trusted Proxies now")
+	}
 
 	router.GET("/health", func(c *gin.Context) {
 		c.JSON(200, gin.H{
