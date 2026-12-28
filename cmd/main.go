@@ -45,6 +45,11 @@ func main() {
 			"users": users,
 		})
 	})
+	router.GET("/product", func(c *gin.Context) {
+		c.JSON(200, gin.H{
+			"message": "All products succesfull",
+		})
+	})
 
 	router.Run(":" + port)
 
