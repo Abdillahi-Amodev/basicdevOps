@@ -1,6 +1,8 @@
 package main
 
 import (
+	"fmt"
+
 	"github.com/gin-gonic/gin"
 )
 
@@ -16,6 +18,12 @@ func main() {
 		{Id: 2, Name: "papa"},
 		{Id: 3, Name: "hawa"},
 	}
+
+	err := godotenv.load()
+	if err != nil {
+		fmt.Println("error during loading .env")
+	}
+
 	router := gin.Default()
 
 	router.GET("/health", func(c *gin.Context) {
