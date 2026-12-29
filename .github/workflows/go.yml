@@ -23,13 +23,13 @@ jobs:
         cache: true
 
     - name: show go version Amo
-       run: go version
+      run: go version
 
     - name: show projects files
-       run: ls -la
+      run: ls -la
       
     - name: Download dependencies
-        run: go mod download
+      run: go mod download
       
     - name: Build Application 
       run: go build ./cmd
