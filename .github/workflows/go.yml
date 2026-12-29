@@ -32,6 +32,6 @@ jobs:
       run: go mod download
       
     - name: Build Application 
-      run: go build ./cmd
+      run: go build -o app ./cmd
 
     
