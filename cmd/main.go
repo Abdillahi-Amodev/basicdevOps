@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"os"
 
+	"github.com/Abdillahi-Amodev/basicdevOps/internal/handler"
 	"github.com/gin-gonic/gin"
 	"github.com/joho/godotenv"
 )
@@ -45,12 +46,10 @@ func main() {
 			"users": users,
 		})
 	})
-	router.GET("/product", func(c *gin.Context) {
-		c.JSON(200, gin.H{
-			"message": "All products succesfull",
-		})
-	})
+	router.GET("/product", handler.Product)
 
-	router.Run(":" + port)
+	if err := router.Run(":" + port); err != nil {
+		panic(err)
+	}
 
 }
